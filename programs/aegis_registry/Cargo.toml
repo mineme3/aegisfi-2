@@ -1,0 +1,21 @@
+[package]
+name = "aegis_registry"
+version = "0.1.0"
+description = "AegisFi security intelligence registry: projects, attestations, attesters, and community reputation"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "aegis_registry"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "1.2.2"
+anchor-spl = { version = "1.2.2", default-features = false, features = ["token", "token_2022", "solana-v3"] }

@@ -1,0 +1,21 @@
+[toolchain]
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+aegis_protocol = "sEzQc3D23LyeQNkE9XKN2HTdCUWitgG8RpzPpqrTkv6"
+aegis_registry = "9rYEu9SRR4wHLVL3Gt3nakypUFXyvmTQknjEr2LWe8xi"
+
+[programs.devnet]
+aegis_protocol = "sEzQc3D23LyeQNkE9XKN2HTdCUWitgG8RpzPpqrTkv6"
+aegis_registry = "9rYEu9SRR4wHLVL3Gt3nakypUFXyvmTQknjEr2LWe8xi"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "ANCHOR_TEST=1 npx vitest run"

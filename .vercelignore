@@ -1,0 +1,30 @@
+# Dependencies & local Next.js build caches
+node_modules
+.next
+.vercel
+out
+dist
+build
+coverage
+
+# Solana / Anchor build artifacts & keypairs
+target
+.anchor
+.surfpool
+test-ledger
+programs
+**/*.rs.bk
+*keypair*.json
+id.json
+*.pem
+*.key
+
+# Local environment & secrets (configure via Vercel env vars)
+.env
+.env.*
+!.env.example
+
+# Internal docs & logs
+projectdocs
+*.log
+npm-debug.log*

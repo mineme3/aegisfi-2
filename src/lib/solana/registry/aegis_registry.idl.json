@@ -1,0 +1,3529 @@
+{
+  "address": "9rYEu9SRR4wHLVL3Gt3nakypUFXyvmTQknjEr2LWe8xi",
+  "metadata": {
+    "name": "aegis_registry",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "AegisFi security intelligence registry: projects, attestations, attesters, and community reputation"
+  },
+  "docs": [
+    "AegisFi Security Intelligence Registry.",
+    "",
+    "This program is the on-chain trust substrate for AegisFi 2.0. It stores",
+    "compact project identities, community reaction aggregates, authorized",
+    "attesters, and append-only cryptographically committed security",
+    "attestations. Narrative assessments, model output, and evidence documents",
+    "live off-chain and are bound to on-chain state through `assessment_hash`.",
+    "",
+    "It deliberately does not expose a single \"trust score\". AI assessment,",
+    "community reputation, and attester-signed findings are distinct signals."
+  ],
+  "instructions": [
+    {
+      "name": "accept_project_authority",
+      "discriminator": [
+        32,
+        33,
+        147,
+        181,
+        155,
+        220,
+        229,
+        67
+      ],
+      "accounts": [
+        {
+          "name": "new_authority",
+          "signer": true
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "accept_protocol_admin",
+      "discriminator": [
+        76,
+        35,
+        211,
+        183,
+        82,
+        72,
+        131,
+        36
+      ],
+      "accounts": [
+        {
+          "name": "new_admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_project",
+      "discriminator": [
+        117,
+        209,
+        53,
+        106,
+        93,
+        55,
+        112,
+        49
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "project"
+          ]
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "delegate_update_project_metadata",
+      "discriminator": [
+        247,
+        149,
+        94,
+        20,
+        87,
+        179,
+        97,
+        6
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          },
+          "relations": [
+            "delegate"
+          ]
+        },
+        {
+          "name": "delegate",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116,
+                  95,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "metadata_uri",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "initialize_protocol",
+      "discriminator": [
+        188,
+        233,
+        252,
+        106,
+        134,
+        146,
+        202,
+        91
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "max_attestation_ttl",
+          "type": {
+            "option": "i64"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pause_protocol",
+      "discriminator": [
+        144,
+        95,
+        0,
+        107,
+        119,
+        39,
+        248,
+        141
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "reason",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "register_attester",
+      "discriminator": [
+        111,
+        233,
+        124,
+        30,
+        66,
+        228,
+        125,
+        85
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "attester",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "wallet",
+          "type": "pubkey"
+        },
+        {
+          "name": "categories",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "register_project",
+      "discriminator": [
+        130,
+        150,
+        121,
+        216,
+        183,
+        225,
+        243,
+        192
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "Validated as an SPL Token or Token-2022 mint by `InterfaceAccount`",
+            "(owner check + mint unpacking, including Token-2022 account type)."
+          ]
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "name": "metadata_uri",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "register_project_authority",
+      "discriminator": [
+        152,
+        48,
+        220,
+        92,
+        71,
+        206,
+        202,
+        214
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "project"
+          ]
+        },
+        {
+          "name": "project",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "delegate",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116,
+                  95,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "arg",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "wallet",
+          "type": "pubkey"
+        },
+        {
+          "name": "permissions",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "resume_protocol",
+      "discriminator": [
+        62,
+        91,
+        76,
+        18,
+        174,
+        87,
+        87,
+        208
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "revoke_attestation",
+      "discriminator": [
+        12,
+        156,
+        103,
+        161,
+        194,
+        246,
+        211,
+        179
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "project",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          },
+          "relations": [
+            "attestation"
+          ]
+        },
+        {
+          "name": "attestation",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "attestation.attester",
+                "account": "Attestation"
+              },
+              {
+                "kind": "account",
+                "path": "attestation.seq",
+                "account": "Attestation"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "revoke_attester",
+      "discriminator": [
+        66,
+        89,
+        73,
+        69,
+        190,
+        86,
+        188,
+        204
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "attester",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "attester.wallet",
+                "account": "Attester"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "revoke_project_authority",
+      "discriminator": [
+        85,
+        182,
+        161,
+        81,
+        114,
+        21,
+        19,
+        122
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "project"
+          ]
+        },
+        {
+          "name": "project",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          },
+          "relations": [
+            "delegate"
+          ]
+        },
+        {
+          "name": "delegate",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116,
+                  95,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "delegate.wallet",
+                "account": "ProjectDelegate"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "rotate_attester",
+      "discriminator": [
+        169,
+        25,
+        52,
+        29,
+        129,
+        33,
+        133,
+        215
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "previous_attester",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "previous_attester.wallet",
+                "account": "Attester"
+              }
+            ]
+          }
+        },
+        {
+          "name": "new_attester",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "new_wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "new_wallet",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "submit_attestation",
+      "discriminator": [
+        238,
+        220,
+        255,
+        105,
+        183,
+        211,
+        40,
+        83
+      ],
+      "accounts": [
+        {
+          "name": "attester",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "attester_record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "attester"
+              }
+            ]
+          }
+        },
+        {
+          "name": "attestation",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "attester"
+              },
+              {
+                "kind": "account",
+                "path": "attester_record.attestation_count",
+                "account": "Attester"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "assessment_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "category",
+          "type": {
+            "defined": {
+              "name": "AssessmentCategory"
+            }
+          }
+        },
+        {
+          "name": "risk_level",
+          "type": {
+            "defined": {
+              "name": "RiskLevel"
+            }
+          }
+        },
+        {
+          "name": "confidence",
+          "type": "u8"
+        },
+        {
+          "name": "expires_at",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "submit_reaction",
+      "discriminator": [
+        238,
+        122,
+        248,
+        211,
+        171,
+        101,
+        125,
+        35
+      ],
+      "accounts": [
+        {
+          "name": "voter",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reaction",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  97,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "voter"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "kind",
+          "type": {
+            "defined": {
+              "name": "ReactionKind"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "transfer_project_authority",
+      "discriminator": [
+        20,
+        33,
+        120,
+        108,
+        211,
+        212,
+        207,
+        247
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "project"
+          ]
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "new_authority",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "transfer_protocol_admin",
+      "discriminator": [
+        237,
+        206,
+        125,
+        27,
+        59,
+        18,
+        43,
+        102
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "new_admin",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "update_attester",
+      "discriminator": [
+        5,
+        101,
+        156,
+        144,
+        6,
+        71,
+        14,
+        212
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "attester",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "attester.wallet",
+                "account": "Attester"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "categories",
+          "type": "u16"
+        },
+        {
+          "name": "active",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "update_project_metadata",
+      "discriminator": [
+        72,
+        164,
+        85,
+        54,
+        239,
+        148,
+        18,
+        215
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "project"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "metadata_uri",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "update_project_status",
+      "discriminator": [
+        50,
+        46,
+        252,
+        160,
+        79,
+        221,
+        5,
+        68
+      ],
+      "accounts": [
+        {
+          "name": "actor",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "new_status",
+          "type": {
+            "defined": {
+              "name": "ProjectStatus"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_protocol_config",
+      "discriminator": [
+        197,
+        97,
+        123,
+        54,
+        221,
+        168,
+        11,
+        135
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "max_attestation_ttl",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "update_reaction",
+      "discriminator": [
+        127,
+        237,
+        176,
+        238,
+        248,
+        118,
+        246,
+        217
+      ],
+      "accounts": [
+        {
+          "name": "voter",
+          "signer": true,
+          "relations": [
+            "reaction"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project.mint",
+                "account": "Project"
+              }
+            ]
+          },
+          "relations": [
+            "reaction"
+          ]
+        },
+        {
+          "name": "reaction",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  97,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "voter"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "kind",
+          "type": {
+            "defined": {
+              "name": "ReactionKind"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Attestation",
+      "discriminator": [
+        152,
+        125,
+        183,
+        86,
+        36,
+        146,
+        121,
+        73
+      ]
+    },
+    {
+      "name": "Attester",
+      "discriminator": [
+        145,
+        187,
+        162,
+        7,
+        215,
+        117,
+        215,
+        94
+      ]
+    },
+    {
+      "name": "Project",
+      "discriminator": [
+        205,
+        168,
+        189,
+        202,
+        181,
+        247,
+        142,
+        19
+      ]
+    },
+    {
+      "name": "ProjectDelegate",
+      "discriminator": [
+        157,
+        167,
+        81,
+        167,
+        62,
+        122,
+        255,
+        10
+      ]
+    },
+    {
+      "name": "ProjectReaction",
+      "discriminator": [
+        203,
+        247,
+        112,
+        121,
+        176,
+        247,
+        209,
+        89
+      ]
+    },
+    {
+      "name": "ProtocolConfig",
+      "discriminator": [
+        207,
+        91,
+        250,
+        28,
+        152,
+        179,
+        215,
+        209
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AttestationCreated",
+      "discriminator": [
+        217,
+        170,
+        19,
+        203,
+        128,
+        51,
+        29,
+        163
+      ]
+    },
+    {
+      "name": "AttestationRevoked",
+      "discriminator": [
+        47,
+        106,
+        65,
+        238,
+        200,
+        127,
+        163,
+        50
+      ]
+    },
+    {
+      "name": "AttesterRegistered",
+      "discriminator": [
+        131,
+        205,
+        129,
+        170,
+        193,
+        153,
+        197,
+        177
+      ]
+    },
+    {
+      "name": "AttesterRevoked",
+      "discriminator": [
+        168,
+        28,
+        252,
+        94,
+        200,
+        51,
+        139,
+        99
+      ]
+    },
+    {
+      "name": "AttesterRotated",
+      "discriminator": [
+        160,
+        188,
+        235,
+        5,
+        158,
+        44,
+        43,
+        85
+      ]
+    },
+    {
+      "name": "AttesterUpdated",
+      "discriminator": [
+        254,
+        82,
+        98,
+        137,
+        62,
+        238,
+        35,
+        59
+      ]
+    },
+    {
+      "name": "ProjectAuthorityTransferStarted",
+      "discriminator": [
+        224,
+        15,
+        193,
+        108,
+        119,
+        123,
+        248,
+        148
+      ]
+    },
+    {
+      "name": "ProjectAuthorityTransferred",
+      "discriminator": [
+        151,
+        209,
+        147,
+        76,
+        220,
+        218,
+        144,
+        111
+      ]
+    },
+    {
+      "name": "ProjectClosed",
+      "discriminator": [
+        99,
+        119,
+        201,
+        52,
+        106,
+        26,
+        76,
+        87
+      ]
+    },
+    {
+      "name": "ProjectDelegateRegistered",
+      "discriminator": [
+        135,
+        254,
+        81,
+        141,
+        133,
+        166,
+        67,
+        151
+      ]
+    },
+    {
+      "name": "ProjectDelegateRevoked",
+      "discriminator": [
+        100,
+        114,
+        191,
+        176,
+        58,
+        212,
+        82,
+        67
+      ]
+    },
+    {
+      "name": "ProjectRegistered",
+      "discriminator": [
+        163,
+        167,
+        240,
+        137,
+        218,
+        249,
+        173,
+        160
+      ]
+    },
+    {
+      "name": "ProjectStatusChanged",
+      "discriminator": [
+        61,
+        114,
+        220,
+        188,
+        124,
+        178,
+        129,
+        228
+      ]
+    },
+    {
+      "name": "ProjectUpdated",
+      "discriminator": [
+        16,
+        110,
+        74,
+        3,
+        76,
+        227,
+        179,
+        225
+      ]
+    },
+    {
+      "name": "ProtocolAdminTransferStarted",
+      "discriminator": [
+        89,
+        213,
+        187,
+        183,
+        23,
+        38,
+        110,
+        109
+      ]
+    },
+    {
+      "name": "ProtocolAdminTransferred",
+      "discriminator": [
+        140,
+        30,
+        55,
+        121,
+        105,
+        75,
+        148,
+        68
+      ]
+    },
+    {
+      "name": "ProtocolConfigUpdated",
+      "discriminator": [
+        20,
+        99,
+        32,
+        237,
+        111,
+        86,
+        195,
+        199
+      ]
+    },
+    {
+      "name": "ProtocolInitialized",
+      "discriminator": [
+        173,
+        122,
+        168,
+        254,
+        9,
+        118,
+        76,
+        132
+      ]
+    },
+    {
+      "name": "ProtocolPaused",
+      "discriminator": [
+        35,
+        111,
+        245,
+        138,
+        237,
+        199,
+        79,
+        223
+      ]
+    },
+    {
+      "name": "ProtocolResumed",
+      "discriminator": [
+        205,
+        48,
+        245,
+        118,
+        230,
+        93,
+        98,
+        235
+      ]
+    },
+    {
+      "name": "ReactionSubmitted",
+      "discriminator": [
+        238,
+        230,
+        66,
+        120,
+        118,
+        181,
+        25,
+        239
+      ]
+    },
+    {
+      "name": "ReactionUpdated",
+      "discriminator": [
+        245,
+        228,
+        65,
+        74,
+        61,
+        175,
+        102,
+        40
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Signer is not authorized to perform this operation."
+    },
+    {
+      "code": 6001,
+      "name": "ProtocolPaused",
+      "msg": "Protocol is paused by the administrator."
+    },
+    {
+      "code": 6002,
+      "name": "InvalidPendingAdmin",
+      "msg": "Caller is not the pending protocol administrator."
+    },
+    {
+      "code": 6003,
+      "name": "NoPendingAdmin",
+      "msg": "No protocol administrator transfer is pending."
+    },
+    {
+      "code": 6004,
+      "name": "AdminUnchanged",
+      "msg": "New administrator must differ from the current administrator."
+    },
+    {
+      "code": 6005,
+      "name": "InvalidPendingAuthority",
+      "msg": "Caller is not the pending project authority."
+    },
+    {
+      "code": 6006,
+      "name": "NoPendingAuthority",
+      "msg": "No project authority transfer is pending."
+    },
+    {
+      "code": 6007,
+      "name": "AuthorityUnchanged",
+      "msg": "New project authority must differ from the current authority."
+    },
+    {
+      "code": 6008,
+      "name": "MissingDelegatePermission",
+      "msg": "Project delegate lacks the required permission."
+    },
+    {
+      "code": 6009,
+      "name": "InvalidDelegatePermissions",
+      "msg": "Delegate permissions must be a non-empty subset of known permissions."
+    },
+    {
+      "code": 6010,
+      "name": "InvalidAttestationTtl",
+      "msg": "Attestation TTL is outside the supported range."
+    },
+    {
+      "code": 6011,
+      "name": "InvalidPauseReason",
+      "msg": "Pause reason code is invalid."
+    },
+    {
+      "code": 6012,
+      "name": "InvalidProjectName",
+      "msg": "Project name must be non-empty, within bounds, and contain no control characters."
+    },
+    {
+      "code": 6013,
+      "name": "InvalidProjectSymbol",
+      "msg": "Project symbol must be non-empty, within bounds, and contain no control characters."
+    },
+    {
+      "code": 6014,
+      "name": "MetadataUriTooLong",
+      "msg": "Metadata URI is too long."
+    },
+    {
+      "code": 6015,
+      "name": "InvalidMetadataUri",
+      "msg": "Metadata URI must use https, http, ipfs, or ar scheme."
+    },
+    {
+      "code": 6016,
+      "name": "InvalidMint",
+      "msg": "Mint account is not a supported SPL Token or Token-2022 mint."
+    },
+    {
+      "code": 6017,
+      "name": "ProjectClosed",
+      "msg": "Project is closed and can no longer be modified."
+    },
+    {
+      "code": 6018,
+      "name": "InvalidStatusTransition",
+      "msg": "Project status transition is not permitted for this caller."
+    },
+    {
+      "code": 6019,
+      "name": "ProjectNotClosed",
+      "msg": "Project must be marked Closed before it can be closed."
+    },
+    {
+      "code": 6020,
+      "name": "InvalidReaction",
+      "msg": "Reaction kind must be Safe, Rug, or Neutral."
+    },
+    {
+      "code": 6021,
+      "name": "ProjectNotReactive",
+      "msg": "Project is not accepting community reactions in its current status."
+    },
+    {
+      "code": 6022,
+      "name": "ReactionUnchanged",
+      "msg": "Reaction was already recorded with this kind."
+    },
+    {
+      "code": 6023,
+      "name": "ReactionCounterUnderflow",
+      "msg": "Aggregate reaction counter underflow."
+    },
+    {
+      "code": 6024,
+      "name": "InvalidAttesterCategories",
+      "msg": "Attester category bitmask must be non-empty and contain only known categories."
+    },
+    {
+      "code": 6025,
+      "name": "AttesterNotRegistered",
+      "msg": "Attester is not registered."
+    },
+    {
+      "code": 6026,
+      "name": "AttesterInactive",
+      "msg": "Attester is inactive or revoked."
+    },
+    {
+      "code": 6027,
+      "name": "UnauthorizedCategory",
+      "msg": "Attester is not authorized for this assessment category."
+    },
+    {
+      "code": 6028,
+      "name": "AttesterUnchanged",
+      "msg": "Replacement attester must differ from the previous attester."
+    },
+    {
+      "code": 6029,
+      "name": "InvalidConfidence",
+      "msg": "Confidence must be between 0 and 100."
+    },
+    {
+      "code": 6030,
+      "name": "InvalidExpiry",
+      "msg": "Attestation expiry must be in the future and within the protocol maximum TTL."
+    },
+    {
+      "code": 6031,
+      "name": "AttestationRevoked",
+      "msg": "Attestation has already been revoked."
+    },
+    {
+      "code": 6032,
+      "name": "InvalidAssessmentHash",
+      "msg": "Assessment hash must be a non-zero 32-byte commitment."
+    },
+    {
+      "code": 6033,
+      "name": "AttestationProjectMismatch",
+      "msg": "Attestation does not belong to the supplied project."
+    },
+    {
+      "code": 6034,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow detected."
+    }
+  ],
+  "types": [
+    {
+      "name": "AssessmentCategory",
+      "docs": [
+        "Dimension of a security assessment. Stored on-chain as a compact enum; the",
+        "full narrative and evidence live off-chain behind `assessment_hash`."
+      ],
+      "repr": {
+        "kind": "rust"
+      },
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Contract"
+          },
+          {
+            "name": "Liquidity"
+          },
+          {
+            "name": "HolderConcentration"
+          },
+          {
+            "name": "Authority"
+          },
+          {
+            "name": "Metadata"
+          },
+          {
+            "name": "Transparency"
+          },
+          {
+            "name": "SocialEngineering"
+          },
+          {
+            "name": "SuspiciousActivity"
+          },
+          {
+            "name": "Composite"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Attestation",
+      "docs": [
+        "Append-only, individually revocable security attestation.",
+        "",
+        "The on-chain Ed25519 signature that authorizes this account is the Solana",
+        "transaction signature of the registered attester wallet — verified by the",
+        "runtime. No private key ever touches the chain."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "attester",
+            "type": "pubkey"
+          },
+          {
+            "name": "assessment_hash",
+            "docs": [
+              "SHA-256 (or equivalent 32-byte commitment) of the canonical off-chain",
+              "assessment document."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "type": {
+              "defined": {
+                "name": "AssessmentCategory"
+              }
+            }
+          },
+          {
+            "name": "risk_level",
+            "type": {
+              "defined": {
+                "name": "RiskLevel"
+              }
+            }
+          },
+          {
+            "name": "confidence",
+            "docs": [
+              "Model confidence 0-100. Not a probability guarantee."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "issued_at",
+            "type": "i64"
+          },
+          {
+            "name": "expires_at",
+            "type": "i64"
+          },
+          {
+            "name": "revoked",
+            "type": "bool"
+          },
+          {
+            "name": "revoked_at",
+            "type": "i64"
+          },
+          {
+            "name": "seq",
+            "docs": [
+              "Per-attester sequence number; also the PDA nonce."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "version",
+            "docs": [
+              "Attestation schema version."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttestationCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "attestation",
+            "type": "pubkey"
+          },
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "attester",
+            "type": "pubkey"
+          },
+          {
+            "name": "assessment_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "type": {
+              "defined": {
+                "name": "AssessmentCategory"
+              }
+            }
+          },
+          {
+            "name": "risk_level",
+            "type": {
+              "defined": {
+                "name": "RiskLevel"
+              }
+            }
+          },
+          {
+            "name": "confidence",
+            "type": "u8"
+          },
+          {
+            "name": "issued_at",
+            "type": "i64"
+          },
+          {
+            "name": "expires_at",
+            "type": "i64"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          },
+          {
+            "name": "version",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttestationRevoked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "attestation",
+            "type": "pubkey"
+          },
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "attester",
+            "type": "pubkey"
+          },
+          {
+            "name": "revoked_by",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Attester",
+      "docs": [
+        "Authorized attester. Registration is administrator-curated; attestations",
+        "additionally require the attester wallet's own signature, so the admin",
+        "cannot forge an attestation on the attester's behalf."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "categories",
+            "docs": [
+              "Bitmask of `AssessmentCategory::bit()` values this attester may sign."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "registered_at",
+            "type": "i64"
+          },
+          {
+            "name": "revoked_at",
+            "type": "i64"
+          },
+          {
+            "name": "attestation_count",
+            "docs": [
+              "Number of attestations this attester has issued; used as PDA nonce."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttesterRegistered",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "attester",
+            "type": "pubkey"
+          },
+          {
+            "name": "categories",
+            "type": "u16"
+          },
+          {
+            "name": "registered_by",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttesterRevoked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "attester",
+            "type": "pubkey"
+          },
+          {
+            "name": "revoked_by",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttesterRotated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "previous_attester",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_attester",
+            "type": "pubkey"
+          },
+          {
+            "name": "categories",
+            "type": "u16"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttesterUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "attester",
+            "type": "pubkey"
+          },
+          {
+            "name": "categories",
+            "type": "u16"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Project",
+      "docs": [
+        "Canonical project identity. One project per mint, enforced by the",
+        "`[\"project\", mint]` PDA. `authority` is the registrant; it is *not* an",
+        "endorsement and carries no security claim."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_authority",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "name": "metadata_uri",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "ProjectStatus"
+              }
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "updated_at",
+            "type": "i64"
+          },
+          {
+            "name": "update_count",
+            "docs": [
+              "Number of metadata/status mutations, for auditability."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "version",
+            "docs": [
+              "Bumped whenever authority changes."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "safe_reactions",
+            "docs": [
+              "Community reputation counters. These are opinions, not attestations."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "rug_reactions",
+            "type": "u64"
+          },
+          {
+            "name": "neutral_reactions",
+            "type": "u64"
+          },
+          {
+            "name": "attestation_count",
+            "docs": [
+              "Number of attestations ever issued for this project."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "current_attestation",
+            "docs": [
+              "Most recent attestation PDA. Consumers MUST still check revocation and",
+              "expiry on the referenced account."
+            ],
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectAuthorityTransferStarted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "current_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectAuthorityTransferred",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "previous_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "version",
+            "type": "u16"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectDelegate",
+      "docs": [
+        "Delegated project operator. Created by the project authority, scoped to a",
+        "single project, with an explicit permission bitmask."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "permissions",
+            "type": "u8"
+          },
+          {
+            "name": "granted_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectDelegateRegistered",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "permissions",
+            "type": "u8"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectDelegateRevoked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectReaction",
+      "docs": [
+        "One wallet, one reaction per project. `weight` is reserved for a future",
+        "transparent weighting mechanism; it is always `1` today."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "voter",
+            "type": "pubkey"
+          },
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "ReactionKind"
+              }
+            }
+          },
+          {
+            "name": "weight",
+            "type": "u16"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "updated_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectRegistered",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "name": "metadata_uri",
+            "type": "string"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectStatus",
+      "docs": [
+        "Lifecycle of a registered project.",
+        "",
+        "`Active`      — accepting metadata updates and community reactions.",
+        "`Suspended`   — protocol-admin freeze; no metadata/reaction changes.",
+        "`Closed`      — authority requested closure; only `close_project` remains."
+      ],
+      "repr": {
+        "kind": "rust"
+      },
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Suspended"
+          },
+          {
+            "name": "Closed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectStatusChanged",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "actor",
+            "type": "pubkey"
+          },
+          {
+            "name": "previous_status",
+            "type": {
+              "defined": {
+                "name": "ProjectStatus"
+              }
+            }
+          },
+          {
+            "name": "new_status",
+            "type": {
+              "defined": {
+                "name": "ProjectStatus"
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "metadata_uri",
+            "type": "string"
+          },
+          {
+            "name": "update_count",
+            "type": "u32"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolAdminTransferStarted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "current_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolAdminTransferred",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "previous_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolConfig",
+      "docs": [
+        "Global protocol configuration. Exactly one account exists, at",
+        "`[\"protocol\"]`.",
+        "",
+        "Privileged fields are deliberately minimal and every mutation emits an",
+        "event. There is no field that lets the administrator rewrite project",
+        "authority, community reactions, or existing attestations."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "docs": [
+              "Current administrator. Can pause the protocol, manage attesters, and",
+              "update bounded configuration. Cannot alter project or attestation data."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "docs": [
+              "Two-step admin transfer target. `None` when no transfer is pending."
+            ],
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "paused",
+            "docs": [
+              "Emergency pause. Blocks all mutating instructions except protocol",
+              "administration and project closure."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "pause_reason",
+            "docs": [
+              "Last pause reason code (0 when never paused / resumed)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "max_attestation_ttl",
+            "docs": [
+              "Maximum accepted attestation lifetime, in seconds."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "protocol_version",
+            "docs": [
+              "Monotonic configuration/protocol version."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "total_projects",
+            "docs": [
+              "Number of registered projects (monotonic, never decremented)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_attestations",
+            "docs": [
+              "Number of attestations ever created (monotonic)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolConfigUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_attestation_ttl",
+            "type": "i64"
+          },
+          {
+            "name": "protocol_version",
+            "type": "u16"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_attestation_ttl",
+            "type": "i64"
+          },
+          {
+            "name": "protocol_version",
+            "type": "u16"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolPaused",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "reason",
+            "type": "u8"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolResumed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReactionKind",
+      "docs": [
+        "Community reaction kinds. Each wallet may hold exactly one reaction per",
+        "project and may change it, but may never accumulate multiple votes."
+      ],
+      "repr": {
+        "kind": "rust"
+      },
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Safe"
+          },
+          {
+            "name": "Rug"
+          },
+          {
+            "name": "Neutral"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReactionSubmitted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "voter",
+            "type": "pubkey"
+          },
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "ReactionKind"
+              }
+            }
+          },
+          {
+            "name": "weight",
+            "type": "u16"
+          },
+          {
+            "name": "safe_reactions",
+            "type": "u64"
+          },
+          {
+            "name": "rug_reactions",
+            "type": "u64"
+          },
+          {
+            "name": "neutral_reactions",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReactionUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "voter",
+            "type": "pubkey"
+          },
+          {
+            "name": "previous_kind",
+            "type": {
+              "defined": {
+                "name": "ReactionKind"
+              }
+            }
+          },
+          {
+            "name": "new_kind",
+            "type": {
+              "defined": {
+                "name": "ReactionKind"
+              }
+            }
+          },
+          {
+            "name": "safe_reactions",
+            "type": "u64"
+          },
+          {
+            "name": "rug_reactions",
+            "type": "u64"
+          },
+          {
+            "name": "neutral_reactions",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RiskLevel",
+      "docs": [
+        "Coarse risk classification. Intentionally NOT a 0-100 \"trust score\": the",
+        "numeric model output and its confidence stay off-chain, while this enum is",
+        "the signable on-chain commitment."
+      ],
+      "repr": {
+        "kind": "rust"
+      },
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Low"
+          },
+          {
+            "name": "Moderate"
+          },
+          {
+            "name": "High"
+          },
+          {
+            "name": "Critical"
+          },
+          {
+            "name": "Unknown"
+          }
+        ]
+      }
+    }
+  ]
+}
