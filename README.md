@@ -1,95 +1,100 @@
+![AegisFi 2.0 Banner](./public/banner.png)
+
 # AegisFi 2.0
 
-**AI-assisted, decentralized security intelligence for Solana tokens.**
+**Voice-first Solana security intelligence and on-chain GuardVault firewall.**
 
-AegisFi separates three signals that are usually conflated:
+AegisFi helps Solana traders avoid blind-signing into rug pulls by combining live Solana RPC inspection, Firecrawl website verification, Gemini contradiction analysis, ElevenLabs spoken risk briefings, and Rust/Anchor GuardVault enforcement on Solana Devnet.
+
+- **Live App (Solana Devnet):** https://aegisfi.vercel.app
+- **Demo Video:** [aegisfi-demo.mp4](./aegisfi-demo.mp4) · [GitHub Release (v2.0.0)](https://github.com/mineme3/aegisfi-2/releases/tag/v2.0.0)
+- **Devnet `aegis_protocol` (GuardVault & Social Feed):** `sEzQc3D23LyeQNkE9XKN2HTdCUWitgG8RpzPpqrTkv6`
+- **Devnet `aegis_registry` (2.0 Security Registry):** `9rYEu9SRR4wHLVL3Gt3nakypUFXyvmTQknjEr2LWe8xi`
+
+---
+
+## Why AegisFi?
+
+Checking mint authority alone misses fake CertiK audit badges, broken documentation, dead GitHub repos, and Token-2022 traps such as `PermanentDelegate` extensions. Worse, many security tools collapse unrelated signals into a single opaque score that cannot be independently verified.
+
+AegisFi separates three signals that should never be conflated:
 
 | Signal | Source | Verifiable |
 |---|---|---|
-| **AI assessment** | Gemini + deterministic scorer, committed on-chain as a hash | Recompute the canonical hash |
+| **AI assessment** | Gemini + Firecrawl + deterministic scorer, committed on-chain as a SHA-256 hash | Recompute the canonical hash |
 | **Community reputation** | One wallet, one reaction, aggregated on-chain | Read the project and reaction PDAs |
-| **Attester finding** | A registered attester signs a risk assessment | On-chain account + Ed25519 transaction signature |
+| **Attester finding** | Registered attester signs a risk assessment with category bitmask & TTL | On-chain account + Ed25519 signature |
 
-> AegisFi does not guarantee that a token is safe. It makes security claims
-> traceable, attributable, and independently checkable.
-
----
-
-## Status
-
-- **Phase 1 complete:** new `aegis_registry` Anchor program (projects,
-  reactions, attesters, append-only attestations, admin/pause/two-step
-  transfers).
-- **Phase 2 complete:** Rust unit tests + a 12-step SVM integration suite,
-  including negative authorization tests. All suites pass on a fresh Surfpool.
-- **Phase 3 scripted, not deployed:** devnet deployment is intentionally gated on
-  explicit authorization.
-- The existing Next.js app and legacy `aegis_protocol` (GuardVault) are preserved
-  and still tested. The legacy attestation model is **known unsafe** and must not
-  be presented as proof of safety.
-
-See [`docs/00-ASSESSMENT.md`](docs/00-ASSESSMENT.md) for the full assessment,
-gap analysis, and roadmap.
+> AegisFi does not guarantee that a token is safe. It makes security claims traceable, attributable, and independently checkable before you sign.
 
 ---
 
-## Quick start
+## How It Works
+
+1. **On-Chain RPC Inspection (`src/lib/solana/inspector.ts`):** Inspects SPL and Token-2022 mints for active Mint/Freeze authorities, risky extensions (`PermanentDelegate`, etc.), and holder concentration.
+2. **Off-Chain Firecrawl & Gemini Cross-Check (`src/lib/agent/aegis-agent.ts`):** Scrapes the project's website, sanitizes untrusted text (`wrapUntrustedBlock`), validates audit/GitHub links, and cross-checks marketing claims against verified chain state.
+3. **Deterministic Scorer & Spoken Briefing (`src/lib/agent/scorer.ts`, `/api/voice/briefing`):** Issues a `SAFE`, `CAUTION`, or `BLOCK` verdict with a canonical SHA-256 evidence hash and triggers an ElevenLabs voice risk briefing.
+4. **On-Chain GuardVault Firewall (`programs/aegis_protocol` & `programs/aegis_registry`):** Enforces per-vault `min_trust_score` and rolling 24-hour `daily_limit_lamports` policies in `execute_guarded_payout`, rejecting blocked tokens with `FirewallBlocked` unless explicitly overridden.
+
+---
+
+## Tech Stack
+
+- **Blockchain & Smart Contracts:** Solana Devnet, Rust, Anchor (`1.2.2`), `@solana/kit` (`^8.6.0`), `@solana/react` (`^8.6.0`)
+- **AI & Voice:** Google Gemini (`@ai-sdk/google` + Vercel AI SDK `ai`), Firecrawl (`@mendable/firecrawl-js`), ElevenLabs (`@elevenlabs/elevenlabs-js`)
+- **Frontend & Persistence:** Next.js `16`, React `19`, TypeScript, Tailwind CSS, Supabase (`@supabase/supabase-js`)
+
+---
+
+## Repository Layout
+
+```text
+programs/aegis_registry/   AegisFi 2.0 security intelligence registry program
+programs/aegis_protocol/   GuardVault execution layer & social security feed program
+src/lib/agent/             Autonomous AegisAgent, Gemini client, sanitizer & scorer
+src/lib/firecrawl/         Off-chain website & audit verification
+src/lib/solana/registry/   TypeScript client for aegis_registry
+src/lib/solana/program/    TypeScript client for aegis_protocol (GuardVault & social)
+src/app/                   Next.js 16 App Router UI & API routes
+src/components/            Rug-Shield, Guarded Swap, Voice Copilot & Social Feed UI
+supabase/migrations/       PostgreSQL schema & Realtime feed setup
+tests/                     SVM integration suites (Surfpool)
+scripts/                   Local integration test runner
+aegisfi-demo.mp4           Full walkthrough demo video (2:34)
+```
+
+---
+
+## Quick Start
+
+Prerequisites: Rust, Anchor `1.2.2`, Node.js `24+`, and Surfpool `1.8+` (for local SVM integration tests).
 
 ```bash
-# Rust program tests
-cargo test -p aegis_registry
-
-# TypeScript typecheck + unit tests
+# Install dependencies
 npm install
+
+# Copy environment template and add your keys
+cp .env.example .env.local
+
+# TypeScript typecheck, lint, and unit tests
 npm run typecheck
+npm run lint
 npm run test
 
-# Fresh local SVM + all on-chain integration tests
+# Rust smart-contract unit tests
+cargo test -p aegis_registry
+
+# Fresh local Surfpool + on-chain integration tests
 ./scripts/test-integration.sh
 
-# Run the app
+# Run the Next.js app locally
 npm run dev
 ```
 
-Prerequisites: Rust, Anchor 1.2.2, Node 24, and Surfpool 1.8+.
-
 ---
 
-## Repository layout
+## Safety Notes
 
-```text
-programs/aegis_registry/   NEW security intelligence protocol
-programs/aegis_protocol/   existing GuardVault execution layer
-src/lib/solana/registry/   TypeScript client for the new program
-src/lib/solana/program/    TypeScript client for the legacy program
-src/app/                   Next.js app and transitional API routes
-tests/                     SVM integration suites
-scripts/test-integration.sh
-docs/                      architecture, security, API, database, AI, deployment
-```
-
----
-
-## Documentation
-
-- [Assessment & plan](docs/00-ASSESSMENT.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Smart contract spec](docs/SMART_CONTRACT_SPEC.md)
-- [Security model](docs/SECURITY_MODEL.md)
-- [Threat model](docs/THREAT_MODEL.md)
-- [API specification](docs/API_SPECIFICATION.md)
-- [Database schema](docs/DATABASE_SCHEMA.md)
-- [AI assessment spec](docs/AI_ASSESSMENT_SPEC.md)
-- [Deployment](docs/DEPLOYMENT.md)
-- [Testing](docs/TESTING.md)
-- [Roadmap](docs/ROADMAP.md)
-
----
-
-## Safety notes
-
-- Default cluster is **devnet**. Never deploy to mainnet without an audit,
-  multisig authority, KMS-backed signer, and explicit approval.
-- Never commit `.env` files, keypairs, or service-role keys.
-- Treat all token metadata, websites, and RPC strings as untrusted input.
-- Expired or revoked attestations must be rendered as invalid.
+- Default cluster is **Solana Devnet**. Never deploy to mainnet without a third-party audit, multisig upgrade authority, KMS-backed attester keys, and explicit authorization.
+- Never commit `.env*` files, keypairs, or service-role keys.
+- Treat all scraped token websites, metadata, and RPC strings as untrusted input.
